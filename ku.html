@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <h1>Каталог товаров</h1>
+    <ul>
+        <li>Книги
+            <ul>
+                <li>Отечественные
+                    <ul>
+                        <li>Детективы</li>
+                        <li>Научная фантастика</li>
+                        <li>Исторические</li>
+                    </ul>
+                </li>
+                <li>Зарубежные
+                    <ul>
+                        <li>Детективы</li>
+                        <li>Научная фантастика</li>
+                        <li>Исторические</li>
+                    </ul>
+                </li>
+            </ul>
+        </li>
+
+        <li>DVD
+            <ul>
+                <li>Отечественные
+                    <ul>
+                        <li>Детективы</li>
+                        <li>Научная фантастика</li>
+                        <li>Исторические</li>
+                    </ul>
+                </li>
+                <li>Зарубежные
+                    <ul>
+                        <li>Детективы</li>
+                        <li>Научная фантастика</li>
+                        <li>Исторические</li>
+                    </ul>
+                </li>
+            </ul>
+        </li>
+    </ul>
+
+    <script>
+        const ul = document.querySelector('ul')
+
+        const lishes = document.querySelectorAll("li")
+
+        for (let lish of lishes){
+            let text = lish.firstChild
+            let span = document.createElement("span")
+            text.before(span)
+            span.append(text)
+        }
+
+        ul.onclick = (event) => {
+            if (event.target.tagName !== "SPAN") return;
+
+            const li = event.target.closest("li")
+            if (!li) return;
+
+            const alterUl = li.querySelector("ul")
+
+            if (alterUl) {
+                alterUl.hidden = !alterUl.hidden
+            }
+        }
+
+    </script>
+</body>
+
+</html>
